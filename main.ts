@@ -73,14 +73,17 @@ function rnd() {
   return (seed >>> 0) / 4294967296;
 }
 
-// --- Background: deep space with stars ---
+// --- Background: deep space peppered with stars ---
+// Paint the whole canvas near-black blue first, then scatter 900 single-pixel stars.
 paintRect(0, 0, W, H, 6, 8, 24);
-for (let i = 0; i < 900; i++) {
-  const x = Math.floor(rnd() * W);
-  const y = Math.floor(rnd() * H);
-  const v = 120 + Math.floor(rnd() * 135);
-  plot(x, y, v, v, Math.min(255, v + 30));
-  if (rnd() < 0.25) plot(x + 1, y, v, v, v);
+let starCount = 0;
+while (starCount < 900) {
+  const sx = Math.floor(rnd() * W);
+  const sy = Math.floor(rnd() * H);
+  const brightness = 120 + Math.floor(rnd() * 135);
+  plot(sx, sy, brightness, brightness, Math.min(255, brightness + 30));
+  if (rnd() < 0.25) plot(sx + 1, sy, brightness, brightness, brightness);
+  starCount += 1;
 }
 
 // --- Window frame: a circular ship window over Earth ---
@@ -89,16 +92,19 @@ disc(512, 512, 448, 40, 48, 64);            // frame ring
 disc(512, 512, 430, 70, 85, 110);           // inner ring
 disc(512, 512, 408, 12, 16, 30);             // glass edge shadow
 
-// --- Earth seen through the window (lower-left quadrant) ---
-oval(150, 880, 620, 620, 30, 110, 210);    // ocean
-oval(300, 830, 240, 150, 46, 160, 90);     // landmass
-oval(120, 980, 200, 110, 60, 170, 100);    // landmass 2
-oval(480, 950, 180, 90, 46, 160, 90);     // landmass 3 (continents)
-oval(60, 780, 140, 90, 60, 170, 100);      // landmass 4
-oval(560, 880, 90, 60, 235, 240, 245);    // extra cloud mass
-disc(430, 760, 60, 235, 240, 245);           // cloud
-disc(500, 800, 45, 235, 240, 245);
-disc(330, 900, 40, 235, 240, 245);
+// --- Earth seen through the window, filling the lower-left quadrant ---
+// First the ocean disc, then continents in greens, then white cloud puffs on top.
+oval(150, 880, 620, 620, 30, 110, 210); // ocean
+const continents: Array<[number, number, number, number, number, number, number]> = [
+  [300, 830, 240, 150, 46, 160, 90],
+  [120, 980, 200, 110, 60, 170, 100],
+  [480, 950, 180, 90, 46, 160, 90],
+  [60, 780, 140, 90, 60, 170, 100],
+];
+for (const [cx, cy, rx, ry, r, g, b] of continents) oval(cx, cy, rx, ry, r, g, b);
+const clouds: Array<[number, number, number]> = [[430, 760, 60], [500, 800, 45], [330, 900, 40]];
+for (const [cx, cy, rad] of clouds) disc(cx, cy, rad, 235, 240, 245);
+oval(560, 880, 90, 60, 235, 240, 245); // extra cloud mass
 // A storm front curling over the ocean, lit from the west.
 oval(230, 940, 170, 70, 200, 215, 235);
 oval(120, 900, 120, 55, 175, 195, 220);
@@ -154,17 +160,18 @@ oval(800, 675, 48, 30, 60, 70, 85);
 oval(520, 470, 38, 28, 240, 140, 60);
 oval(880, 470, 38, 28, 240, 140, 60);
 // Head: orange corgi face with big upright ears, inside a helmet bubble.
+// Draw the head, both ears, then the pale inner ears, muzzle, nose and eyes.
 oval(700, 300, 130, 115, 240, 140, 60); // head
-oval(635, 210, 34, 55, 240, 140, 60);   // left ear
-oval(765, 210, 34, 55, 240, 140, 60);   // right ear
-oval(635, 215, 16, 30, 255, 210, 180);  // inner ear
-oval(765, 215, 16, 30, 255, 210, 180);
-oval(700, 330, 62, 46, 255, 225, 195);  // muzzle
-disc(700, 352, 16, 60, 45, 45);          // nose
-disc(655, 285, 13, 30, 25, 25);          // eyes
-disc(745, 285, 13, 30, 25, 25);
-disc(658, 282, 4, 255, 255, 255);
-disc(748, 282, 4, 255, 255, 255);
+for (const earX of [635, 765]) {
+  oval(earX, 210, 34, 55, 240, 140, 60);   // upright ear
+  oval(earX, 215, 16, 30, 255, 210, 180);  // inner ear
+}
+oval(700, 330, 62, 46, 255, 225, 195); // muzzle
+disc(700, 352, 16, 60, 45, 45);         // nose
+for (const eyeX of [655, 745]) {
+  disc(eyeX, 285, 13, 30, 25, 25);       // eye
+  disc(eyeX + 3, 282, 4, 255, 255, 255); // catchlight
+}
 stroke(660, 315, 690, 325, 3, 120, 80, 55);  // grin
 stroke(710, 325, 740, 315, 3, 120, 80, 55);
 stroke(700, 352, 700, 335, 3, 120, 80, 55);
