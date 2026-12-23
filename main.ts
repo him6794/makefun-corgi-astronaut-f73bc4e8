@@ -81,6 +81,9 @@ ellipse(560, 880, 90, 60, 235, 240, 245);    // extra cloud mass
 circle(430, 760, 60, 235, 240, 245);           // cloud
 circle(500, 800, 45, 235, 240, 245);
 circle(330, 900, 40, 235, 240, 245);
+// A storm front curling over the ocean, lit from the west.
+ellipse(230, 940, 170, 70, 200, 215, 235);
+ellipse(120, 900, 120, 55, 175, 195, 220);
 // Atmosphere glow ring
 for (let a = 0; a < 3600; a++) {
   const th = (a / 3600) * Math.PI * 2;
@@ -89,6 +92,10 @@ for (let a = 0; a < 3600; a++) {
   if (x >= 0 && x < W && y >= 0 && y < H) set(x, y, 120, 190, 255);
 }
 
+// Suit patch: a red-and-white mission roundel on the left sleeve.
+circle(545, 430, 26, 230, 235, 245);
+circle(545, 430, 18, 210, 50, 50);
+circle(545, 430, 9, 230, 235, 245);
 // --- Space station interior hint: control panel bottom-right ---
 fillRect(760, 820, 1024, 1024, 55, 60, 72);
 fillRect(780, 845, 1000, 990, 30, 34, 44);
@@ -199,6 +206,14 @@ line(180, 300, 260, 380, 6, 120, 130, 145);
 ellipse(320, 220, 55, 34, 220, 60, 60);
 line(290, 220, 350, 220, 4, 240, 240, 240);
 
+// Floating crumbs and a dropped spoon: the corgi has been at this a while.
+circle(260, 520, 6, 245, 220, 130);
+circle(300, 560, 5, 245, 220, 130);
+line(420, 560, 500, 620, 7, 190, 198, 210);
+line(420, 560, 500, 620, 4, 140, 150, 165);
+// A warning sticker on the window frame, top right.
+fillRect(920, 90, 1000, 130, 230, 190, 60);
+fillRect(928, 98, 992, 122, 230, 235, 245);
 // --- PNG encoding (signature, IHDR, IDAT, IEND) ---
 function crc32(buf: Buffer) {
   let table: number[] | null = null;
