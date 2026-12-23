@@ -75,6 +75,9 @@ circle(512, 512, 408, 12, 16, 30);             // glass edge shadow
 ellipse(150, 880, 620, 620, 30, 110, 210);    // ocean
 ellipse(300, 830, 240, 150, 46, 160, 90);     // landmass
 ellipse(120, 980, 200, 110, 60, 170, 100);    // landmass 2
+ellipse(480, 950, 180, 90, 46, 160, 90);     // landmass 3 (continents)
+ellipse(60, 780, 140, 90, 60, 170, 100);      // landmass 4
+ellipse(560, 880, 90, 60, 235, 240, 245);    // extra cloud mass
 circle(430, 760, 60, 235, 240, 245);           // cloud
 circle(500, 800, 45, 235, 240, 245);
 circle(330, 900, 40, 235, 240, 245);
@@ -140,6 +143,8 @@ circle(748, 282, 4, 255, 255, 255);
 line(660, 315, 690, 325, 3, 120, 80, 55);  // grin
 line(710, 325, 740, 315, 3, 120, 80, 55);
 line(700, 352, 700, 335, 3, 120, 80, 55);
+ellipse(700, 378, 14, 22, 240, 120, 140);   // tongue sticking out, mid-slurp
+line(700, 356, 700, 398, 3, 200, 90, 110);
 // Helmet bubble (glass highlight).
 for (let a = 0; a < 3600; a++) {
   const th = (a / 3600) * Math.PI * 2;
@@ -180,6 +185,19 @@ for (let i = 0; i < 8; i++) {
   const sy = 600 + rnd() * 80;
   line(sx, sy, sx + 30 + rnd() * 40, sy - 12 + rnd() * 24, 5, 245, 220, 130);
 }
+// Window rivets around the frame ring.
+for (let a = 0; a < 24; a++) {
+  const th = (a / 24) * Math.PI * 2;
+  const x = Math.round(512 + Math.cos(th) * 439);
+  const y = Math.round(512 + Math.sin(th) * 439);
+  circle(x, y, 7, 160, 175, 200);
+  circle(x - 2, y - 2, 3, 220, 230, 245);
+}
+// A floating wrench and a snack packet: zero-g clutter sells the scene.
+line(180, 300, 260, 380, 12, 190, 198, 210);
+line(180, 300, 260, 380, 6, 120, 130, 145);
+ellipse(320, 220, 55, 34, 220, 60, 60);
+line(290, 220, 350, 220, 4, 240, 240, 240);
 
 // --- PNG encoding (signature, IHDR, IDAT, IEND) ---
 function crc32(buf: Buffer) {
