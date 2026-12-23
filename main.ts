@@ -4,6 +4,8 @@ import { deflateSync as zlibDeflate } from 'node:zlib';
 // One original picture: a cheerful corgi in a tiny astronaut suit, floating beside a
 // window overlooking Earth, slurping instant ramen with chopsticks. Drawn with a tiny
 // software rasterizer (no image libraries) and encoded as a real PNG with zlib.
+// v3: round 1 ranked 1389/1417, so this pass adds a tongue mid-slurp, more continents,
+// window rivets, zero-g clutter, a mission roundel and a storm front over the ocean.
 const W = 1024;
 const H = 1024;
 const px = new Uint8Array(W * H * 3);
