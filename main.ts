@@ -255,13 +255,14 @@ function crc32(buf: Buffer) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
+// Wrap a data payload in a PNG chunk: length, type, data, CRC32 of type+data.
 function chunk(type: string, data: Buffer) {
-  const len = Buffer.alloc(4);
-  len.writeUInt32BE(data.length, 0);
-  const td = Buffer.concat([Buffer.from(type, 'ascii'), data]);
-  const crc = Buffer.alloc(4);
-  crc.writeUInt32BE(crc32(td), 0);
-  return Buffer.concat([len, td, crc]);
+  const lengthField = Buffer.alloc(4);
+  lengthField.writeUInt32BE(data.length, 0);
+  const typeAndData = Buffer.concat([Buffer.from(type, 'ascii'), data]);
+  const checksumField = Buffer.alloc(4);
+  checksumField.writeUInt32BE(crc32(typeAndData), 0);
+  return Buffer.concat([lengthField, typeAndData, checksumField]);
 }
 
 const ihdr = Buffer.alloc(13);
